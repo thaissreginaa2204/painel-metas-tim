@@ -1611,22 +1611,31 @@
                 }
             });
         }
-        function carregarDoFirebaseComAlias(chaveLocal, chaveAntiga) {
+    function carregarDoFirebaseComAlias(chaveLocal, chaveAntiga) {
     return new Promise((resolve) => {
         if (!firebaseDB) { resolve(); return; }
         const buscar = (k) => firebaseDB.ref('dados/' + normalizarChave(k)).once('value');
+        const extrair = (obj) => {
+            if (!obj) return null;
+            if (obj.valor !== undefined && obj.valor !== null) return obj.valor;
+            if (typeof obj.json === 'string') {
+                try { return JSON.parse(obj.json); } catch (e) { return null; }
+            }
+            return null;
+        };
         buscar(chaveLocal).then(snap => {
-            const obj = snap.val();
-            if (obj && obj.valor) {
-                localStorage.setItem(chaveLocal, JSON.stringify(obj.valor));
+            const v = extrair(snap.val());
+            if (v !== null) {
+                localStorage.setItem(chaveLocal, JSON.stringify(v));
                 console.log('✅ Sincronizado do Firebase:', chaveLocal);
                 resolve();
                 return;
             }
+            if (!chaveAntiga || chaveAntiga === chaveLocal) { resolve(); return; }
             return buscar(chaveAntiga).then(snap2 => {
-                const obj2 = snap2.val();
-                if (obj2 && obj2.valor) {
-                    localStorage.setItem(chaveLocal, JSON.stringify(obj2.valor));
+                const v2 = extrair(snap2.val());
+                if (v2 !== null) {
+                    localStorage.setItem(chaveLocal, JSON.stringify(v2));
                     console.log('✅ Sincronizado (formato antigo):', chaveAntiga, '->', chaveLocal);
                 }
                 resolve();
@@ -1723,20 +1732,23 @@ for (let m = 8; m <= 11; m++) {
         promessas.push(carregarDoFirebaseComAlias(base, antiga));
     }
 }
-// Lojas: vendedores, tabela e total de set a dez/2026
+// Lojas: vendedores, tabela e total de set a dez/2026 (aceita os dois formatos)
 for (let m = 8; m <= 11; m++) {
     for (let i = 1; i <= 22; i++) {
         const lojaId = 'loja_' + String(i).padStart(2, '0');
-        promessas.push(carregarDoFirebase('vendedores_' + lojaId + '_' + m + '_2026'));
-        promessas.push(carregarDoFirebase('tabelaDados_' + lojaId + '_' + m + '_2026'));
-        promessas.push(carregarDoFirebase('lojaTotal_' + lojaId + '_' + m + '_2026'));
+        const kV = 'vendedores_' + lojaId + '_' + m + '_2026';
+        const kD = 'tabelaDados_' + lojaId + '_' + m + '_2026';
+        const kT = 'lojaTotal_' + lojaId + '_' + m + '_2026';
+        promessas.push(carregarDoFirebaseComAlias(kV, kV));
+        promessas.push(carregarDoFirebaseComAlias(kD, kD));
+        promessas.push(carregarDoFirebaseComAlias(kT, kT));
     }
 }
 // Franquia
 for (let m = 8; m <= 11; m++) {
-    promessas.push(carregarDoFirebase('metas_franquia_' + m + '_2026'));
+    const kF = 'metas_franquia_' + m + '_2026';
+    promessas.push(carregarDoFirebaseComAlias(kF, kF));
 }
-                
                 // Aguarda TODAS as requisições terminarem
                 Promise.all(promessas).then(() => {
                     console.log('✅ Todos os dados carregados do Firebase!');
