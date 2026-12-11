@@ -367,6 +367,11 @@
         function exibirPainelPrincipal() {
             document.getElementById('telaLogin').style.display = 'none';
             document.getElementById('telaPrincipal').style.display = 'block';
+
+                        // Exportar PDF: visível só para o ADMIN
+            document.querySelectorAll('[onclick*="exportarPDF"]').forEach(btn => {
+                btn.style.display = usuarioAdmin ? '' : 'none';
+            });
             
             // Renderizar resumos e aplicar bloqueios
             setTimeout(() => {
@@ -765,6 +770,10 @@
         }
         
         function exportarPDF() {
+                        if (!usuarioAdmin) {
+                alert('❌ Apenas o ADMIN pode exportar o PDF.');
+                return;
+            }
             // Cria um HTML formatado como RELATÓRIO profissional
             let html = `
                 <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
