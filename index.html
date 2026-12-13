@@ -62,7 +62,7 @@
         tr.loja-header { background: #e0f7e0; font-weight: 600; }
         tr.loja-total { background: #90EE90; font-weight: 600; }
         
-        input[type="number"] { width: 80px; padding: 6px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; }
+        input[type="number"] { width: 80px; padding: 4px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; }
         input[readonly] { background: #f5f5f5; color: #666; cursor: not-allowed; }
         
         .buttons-container { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
@@ -939,17 +939,17 @@
                             </h2>
                             <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
                                 <tr style="background: #003DA5; color: white;">
-                                    <td style="padding: 6px; border: 1px solid #ddd; font-weight: bold;">Vendedor</td>
-                                    <td style="padding: 6px; border: 1px solid #ddd;">Aparelho (R$)</td>
-                                    <td style="padding: 6px; border: 1px solid #ddd;">Acessórios (R$)</td>
-                                    <td style="padding: 6px; border: 1px solid #ddd;">145% Acessórios</td>
-                                    <td style="padding: 6px; border: 1px solid #ddd;">Pitzi</td>
-                                    <td style="padding: 6px; border: 1px solid #ddd;">Faturamento (R$)</td>
-                                    <td style="padding: 6px; border: 1px solid #ddd;">Upgrade (R$)</td>
-                                    <td style="padding: 6px; border: 1px solid #ddd;">Pós</td>
-                                    <td style="padding: 6px; border: 1px solid #ddd;">Controle</td>
-                                    <td style="padding: 6px; border: 1px solid #ddd;">Fibra</td>
-                                    <td style="padding: 6px; border: 1px solid #ddd;">Portabilidade</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd; font-weight: bold;">Vendedor</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd;">Aparelho (R$)</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd;">Acessórios (R$)</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd;">145% Acessórios</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd;">Pitzi</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd;">Faturamento (R$)</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd;">Upgrade (R$)</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd;">Pós</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd;">Controle</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd;">Fibra</td>
+                                    <td style="padding: 4px; border: 1px solid #ddd;">Portabilidade</td>
                                 </tr>
                     `;
                     
@@ -963,17 +963,17 @@
                         
                         html += `
                             <tr style="background: ${idx % 2 === 0 ? '#f9f9f9' : 'white'};">
-                                <td style="padding: 6px; border: 1px solid #ddd; font-weight: bold;">${v}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(aparelho).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(acessorios).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd; background: #e3f2fd; font-weight: bold;">R$&nbsp;${parseFloat(calc145).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">${d[2] || '0'}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(faturamento).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(upgrade).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">${d[5] || '0'}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">${d[6] || '0'}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">${d[7] || '0'}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">${d[8] || '0'}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd; font-weight: bold;">${v}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(aparelho).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(acessorios).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd; background: #e3f2fd; font-weight: bold;">R$&nbsp;${parseFloat(calc145).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">${d[2] || '0'}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(faturamento).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(upgrade).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">${d[5] || '0'}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">${d[6] || '0'}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">${d[7] || '0'}</td>
+                                <td style="padding: 4px; border: 1px solid #ddd;">${d[8] || '0'}</td>
                             </tr>
                         `;
                     });
@@ -1001,7 +1001,7 @@
                 filename: `Metas_TIM_${meses[mesAtual]}_${anoAtual}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: { scale: 2 },
-                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+                jsPDF: { orientation: 'landscape', unit: 'mm', format: 'a4' }
             };
             html2pdf().set(opt).from(html).outputPdf('dataurlstring').then(pdfAsString => {
                 html2pdf().set(opt).from(html).save();
