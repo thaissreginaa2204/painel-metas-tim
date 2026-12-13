@@ -364,6 +364,58 @@
             exibirPainelPrincipal();
         }
         
+        // ===== BLOQUEIOS SINCRONIZADOS ENTRE NAVEGADORES (Firebase) =====
+        function salvarBloqueioFB(chave, bloquear) {
+            if (bloquear) localStorage.setItem(chave, 'true');
+            else localStorage.removeItem(chave);
+            if (firebaseDB) {
+                firebaseDB.ref('dados/' + normalizarChave(chave)).set(
+                    bloquear ? { valor: true, atualizadoEm: new Date().toISOString(), atualizadoPor: pcId } : null
+                ).catch(err => console.log('⚠️ Firebase bloqueio:', err.message));
+            }
+        }
+
+        function carregarBloqueioFB(chave) {
+            return new Promise(resolve => {
+                if (!firebaseDB) { resolve(); return; }
+                firebaseDB.ref('dados/' + normalizarChave(chave)).once('value').then(snap => {
+                    const obj = snap.val();
+                    if (obj && obj.valor === true) localStorage.setItem(chave, 'true');
+                    else localStorage.removeItem(chave);
+                    resolve();
+                }).catch(() => resolve());
+            });
+        }
+
+        function reaplicarBloqueios() {
+            for (let n = 1; n <= 3; n++) {
+                const wrapper = document.getElementById('wrapper-cart0' + n);
+                const resumo = document.getElementById('resumo-carteira_0' + n);
+                if (verificarBloqueioCarteira(n)) {
+                    renderizarResumoCarteira('carteira_0' + n);
+                    if (wrapper) wrapper.style.display = 'none';
+                    if (resumo) resumo.style.display = 'grid';
+                } else if (wrapper && wrapper.style.display === 'none') {
+                    wrapper.style.display = '';
+                    if (resumo) resumo.style.display = 'none';
+                }
+                aplicarBloqueioCarteira(n);
+            }
+            const wFr = document.getElementById('wrapper-franquia');
+            const rFr = document.getElementById('resumo-franquia');
+            if (verificarBloqueioFranquia()) {
+                renderizarResumoFranquia();
+                wFr.style.display = 'none';
+                rFr.style.display = 'grid';
+            } else if (wFr.style.display === 'none') {
+                wFr.style.display = '';
+                rFr.style.display = 'none';
+            }
+            aplicarBloqueioFranquia();
+            const lojaSel = document.getElementById('selectorLoja');
+            if (lojaSel && lojaSel.value) renderizarLoja(lojaSel.value);
+        }
+
         function exibirPainelPrincipal() {
             document.getElementById('telaLogin').style.display = 'none';
             document.getElementById('telaPrincipal').style.display = 'block';
@@ -564,7 +616,7 @@
             }
             
             const chave = getChaveBloqueioLoja(lojaId);
-            localStorage.setItem(chave, 'true');
+            salvarBloqueioFB(chave, true);
             
             if (usuarioAdmin) {
                 alert(`✅ Loja "${lojaNome}" BLOQUEADA!\n\nGerente não consegue editar.\nVocê continua com acesso.`);
@@ -587,7 +639,7 @@
             if (!confirma) return;
             
             const chave = getChaveBloqueioLoja(lojaId);
-            localStorage.removeItem(chave);
+            salvarBloqueioFB(chave, false);
             alert(`🔓 Loja "${lojaNome}" DESBLOQUEADA!\n\nGerente consegue editar novamente.`);
             
             renderizarLoja(lojaId);
@@ -612,7 +664,7 @@
             }
             
             const chave = getChaveBloqueioCarteira(carteiraNum);
-            localStorage.setItem(chave, 'true');
+            salvarBloqueioFB(chave, true);
             
             if (usuarioAdmin) {
                 alert(`✅ ${carteiraNome} BLOQUEADA!\n\nGerente não consegue editar.\nVocê continua com acesso.`);
@@ -634,7 +686,7 @@
             if (!confirma) return;
             
             const chave = getChaveBloqueioCarteira(carteiraNum);
-            localStorage.removeItem(chave);
+            salvarBloqueioFB(chave, false);
             alert(`🔓 ${carteiraNome} DESBLOQUEADA!\n\nGerente consegue editar novamente.`);
             
             aplicarBloqueioCarteira(carteiraNum);
@@ -699,7 +751,7 @@
             }
             
             const chave = getChaveBloqueioFranquia();
-            localStorage.setItem(chave, 'true');
+            salvarBloqueioFB(chave, true);
             
             if (usuarioAdmin) {
                 alert(`✅ ${franquiaNome} BLOQUEADA!\n\nGerente não consegue editar.\nVocê continua com acesso.`);
@@ -721,7 +773,7 @@
             if (!confirma) return;
             
             const chave = getChaveBloqueioFranquia();
-            localStorage.removeItem(chave);
+            salvarBloqueioFB(chave, false);
             alert(`🔓 ${franquiaNome} DESBLOQUEADA!\n\nGerente consegue editar novamente.`);
             
             aplicarBloqueioFranquia();
@@ -876,30 +928,9 @@
                 const dados = JSON.parse(localStorage.getItem(chaveDados) || '[]');
                 
                 if (vendedores.length > 0) {
-                    const lojaMap = {
-                        'loja_01': '01 - SHOPPING',
-                        'loja_02': '02 - XV DE NOVEMBRO',
-                        'loja_03': '03 - SALDANHA',
-                        'loja_04': '04 - PORTÃO',
-                        'loja_05': '05 - RIO BRANCO',
-                        'loja_06': '06 - BATEL',
-                        'loja_07': '07 - REGIÃO CENTRO',
-                        'loja_08': '08 - APUCARANA 01',
-                        'loja_09': '09 - APUCARANA 02',
-                        'loja_10': '10 - LONDRINA',
-                        'loja_11': '11 - MARINGÁ',
-                        'loja_12': '12 - PONTA GROSSA',
-                        'loja_13': '13 - CAMPO MOURÃO',
-                        'loja_14': '14 - CASCAVEL',
-                        'loja_15': '15 - FÓZ DO IGUAÇU',
-                        'loja_16': '16 - IVAIPORÃ',
-                        'loja_17': '17 - GOIOERÊ',
-                        'loja_18': '18 - GUARAPUAVA',
-                        'loja_19': '19 - UNIÃO DA VITÓRIA',
-                        'loja_20': '20 - SANTA HELENA',
-                        'loja_21': '21 - TOLEDO',
-                        'loja_22': '22 - FRANCISCO BELTRÃO'
-                    };
+                    // Nomes das lojas lidos da própria lista do painel (seletor LOJAS)
+                    const lojaMap = {};
+                    document.querySelectorAll('#selectorLoja option').forEach(o => { if (o.value) lojaMap[o.value] = o.textContent; });
                     
                     html += `
                         <div style="margin-bottom: 25px; page-break-inside: avoid;">
@@ -1758,10 +1789,21 @@ for (let m = 8; m <= 11; m++) {
     const kF = 'metas_franquia_' + m + '_2026';
     promessas.push(carregarDoFirebaseComAlias(kF, kF));
 }
+                // Bloqueios de carteiras, franquia e lojas (set a dez/2026)
+                for (let m = 8; m <= 11; m++) {
+                    for (let i = 1; i <= 3; i++) {
+                        promessas.push(carregarBloqueioFB('bloqueio_carteira_' + i + '_' + m + '_2026'));
+                    }
+                    promessas.push(carregarBloqueioFB('bloqueio_franquia_' + m + '_2026'));
+                    for (let i = 1; i <= 22; i++) {
+                        promessas.push(carregarBloqueioFB('bloqueio_loja_loja_' + String(i).padStart(2, '0') + '_' + m + '_2026'));
+                    }
+                }
                 // Aguarda TODAS as requisições terminarem
                 Promise.all(promessas).then(() => {
                     console.log('✅ Todos os dados carregados do Firebase!');
                     recarregarDados();
+                    reaplicarBloqueios();
                 });
             } else {
                 recarregarDados();
