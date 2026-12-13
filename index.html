@@ -867,10 +867,10 @@
                                     <td style="padding: 8px; border: 1px solid #ddd;">Portabilidade (Qtd)</td>
                                 </tr>
                                 <tr style="background: #f9f9f9;">
-                                    <td style="padding: 8px; border: 1px solid #ddd;">R$ ${parseFloat(dados.aparelho || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                    <td style="padding: 8px; border: 1px solid #ddd;">R$ ${parseFloat(dados.acessorios || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                    <td style="padding: 8px; border: 1px solid #ddd;">R$ ${parseFloat(dados.faturamento || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                    <td style="padding: 8px; border: 1px solid #ddd;">R$ ${parseFloat(dados.upgrade || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(dados.aparelho || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(dados.acessorios || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(dados.faturamento || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(dados.upgrade || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
                                     <td style="padding: 8px; border: 1px solid #ddd;">${dados.pos || '0'}</td>
                                     <td style="padding: 8px; border: 1px solid #ddd;">${dados.controle || '0'}</td>
                                     <td style="padding: 8px; border: 1px solid #ddd;">${dados.fibra || '0'}</td>
@@ -904,10 +904,10 @@
                                 <td style="padding: 8px; border: 1px solid #ddd;">Portabilidade (Qtd)</td>
                             </tr>
                             <tr style="background: #f9f9f9;">
-                                <td style="padding: 8px; border: 1px solid #ddd;">R$ ${parseFloat(franquiaData.aparelho || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 8px; border: 1px solid #ddd;">R$ ${parseFloat(franquiaData.acessorios || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 8px; border: 1px solid #ddd;">R$ ${parseFloat(franquiaData.faturamento || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 8px; border: 1px solid #ddd;">R$ ${parseFloat(franquiaData.upgrade || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 8px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(franquiaData.aparelho || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 8px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(franquiaData.acessorios || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 8px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(franquiaData.faturamento || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 8px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(franquiaData.upgrade || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
                                 <td style="padding: 8px; border: 1px solid #ddd;">${franquiaData.pos || '0'}</td>
                                 <td style="padding: 8px; border: 1px solid #ddd;">${franquiaData.controle || '0'}</td>
                                 <td style="padding: 8px; border: 1px solid #ddd;">${franquiaData.fibra || '0'}</td>
@@ -964,12 +964,12 @@
                         html += `
                             <tr style="background: ${idx % 2 === 0 ? '#f9f9f9' : 'white'};">
                                 <td style="padding: 6px; border: 1px solid #ddd; font-weight: bold;">${v}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">R$ ${parseFloat(aparelho).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">R$ ${parseFloat(acessorios).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd; background: #e3f2fd; font-weight: bold;">R$ ${parseFloat(calc145).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 6px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(aparelho).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 6px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(acessorios).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 6px; border: 1px solid #ddd; background: #e3f2fd; font-weight: bold;">R$&nbsp;${parseFloat(calc145).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
                                 <td style="padding: 6px; border: 1px solid #ddd;">${d[2] || '0'}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">R$ ${parseFloat(faturamento).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
-                                <td style="padding: 6px; border: 1px solid #ddd;">R$ ${parseFloat(upgrade).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 6px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(faturamento).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
+                                <td style="padding: 6px; border: 1px solid #ddd;">R$&nbsp;${parseFloat(upgrade).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</td>
                                 <td style="padding: 6px; border: 1px solid #ddd;">${d[5] || '0'}</td>
                                 <td style="padding: 6px; border: 1px solid #ddd;">${d[6] || '0'}</td>
                                 <td style="padding: 6px; border: 1px solid #ddd;">${d[7] || '0'}</td>
